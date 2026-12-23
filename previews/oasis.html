@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>oasis skin preview</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0A1417; color:#DCE5E2;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    padding:48px 40px 72px; }
+  h1 { color:#F2E9D8; font-size:30px; font-weight:600; margin:0 0 6px; }
+  h2 { color:#7E948F; font-size:12px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; margin:42px 0 12px; }
+  .sub { color:#7E948F; margin:0; }
+  .term { background:#0A1417; border:1px solid #22585C;
+    border-radius:8px; padding:22px 24px; max-width:900px;
+    font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .banner { color:#F2E9D8; font-weight:700; }
+  .banner .accent { color:#3FC2A8; }
+  .dim { color:#7E948F; }
+  .welcome { color:#7E948F; margin-bottom:18px; }
+  .rule { border-top:1px solid #2F7D75; margin:16px 0; }
+  .user { color:#DCE5E2; }
+  .user .p { color:#DCE5E2; font-weight:700; }
+  .reply { border-left:2px solid #3FC2A8; padding-left:14px; margin:12px 0; }
+  .rlabel { color:#E3C58A; }
+  .tool { color:#7E948F; }
+  .tool .dot { color:#4FD8B8; }
+  .tool .name { color:#DCE5E2; }
+  .think { color:#8FA9A2; }
+  .ok { color:#5FD08A; }
+  .warn { color:#F0B44C; }
+  .err { color:#FF6B5E; }
+  .status { display:flex; gap:22px; background:#081013;
+    border:1px solid #22585C; border-radius:6px; padding:7px 12px;
+    max-width:900px; margin-top:18px; color:#C9D6D2;
+    font:12px/1.4 ui-monospace,Menlo,monospace; }
+  .status .s { color:#F2E9D8; }
+  .status .gd { color:#5FD08A; }
+  .status .wd { color:#F0B44C; }
+  .status .bd { color:#FF8A5C; }
+  .diff { font:13px/1.6 ui-monospace,Menlo,monospace; border:1px solid #22585C;
+    border-radius:8px; overflow:hidden; max-width:900px; }
+  .diff div { padding:1px 14px; }
+  .add { background:color-mix(in srgb, #5FD08A 16%, transparent);
+    color:#8AE7B0; }
+  .del { background:color-mix(in srgb, #C25A50 16%, transparent);
+    color:#F08070; }
+  .ctx { color:#7E948F; }
+  .menu { background:#0D1A1E; border:1px solid #22585C;
+    border-radius:8px; max-width:420px; padding:6px 0;
+    font:13px/1.9 ui-monospace,Menlo,monospace; }
+  .menu .item { padding:0 14px; color:#DCE5E2; }
+  .menu .cur { background:#173A3C; }
+  .menu .meta { color:#7E948F; font-size:11.5px; }
+  .menu .cur .meta { color:#3FC2A8; }
+  table { border-collapse:collapse; max-width:900px; }
+  td { padding:6px 14px 6px 0; vertical-align:middle; }
+  .chip { display:inline-block; width:34px; height:18px; border-radius:3px;
+    border:1px solid #22585C; }
+  .k { font:12.5px ui-monospace,Menlo,monospace; color:#DCE5E2; }
+  .hex { font:12.5px ui-monospace,Menlo,monospace; color:#3FC2A8; }
+  .note { color:#7E948F; font-size:13px; }
+  .bar { display:flex; height:44px; border-radius:8px; overflow:hidden;
+    max-width:900px; border:1px solid #22585C; }
+  .bar span { flex:1; }
+  .cap { color:#7E948F; font-size:12.5px; margin-top:8px; }
+</style></head><body>
+
+<h1>Oasis</h1>
+<p class="sub">Oasis — deep teal ground, seafoam accent, sand text. Calm high-contrast dark for long sessions.</p>
+
+<h2>Conversation</h2>
+<div class="term">
+  <div class="banner"><span class="accent">◉</span>
+    Oasis <span class="dim">— session ready</span></div>
+  <div class="welcome">Oasis is open. Take your time.</div>
+
+  <div class="user"><span class="p">◉</span> What is the read on
+    the storage pool warning?</div>
+
+  <div class="reply">
+    <div class="rlabel"> ◉ Oasis </div>
+    <div>One member reported errors, so the pool is degraded but serving reads.
+      The replacement disk arrives Thursday.</div>
+  </div>
+
+  <div class="tool"><span class="pre">│</span>
+    <span class="dot">●</span> <span class="name">terminal</span>
+    <span class="dim">smartctl -a /dev/sdc</span></div>
+  <div class="think">◉ letting it breathe...</div>
+
+  <div class="rule"></div>
+  <div class="user"><span class="p">◉</span> Confirm it is not
+    the cable.</div>
+  <div class="reply">
+    <div class="rlabel"> ◉ Oasis </div>
+    <div>Confirmed. <span class="ok">Reallocated sectors are climbing</span>, so the
+      <span class="err">disk is failing</span>, not the link.
+      <span class="warn">Pool stays read-degraded until the swap.</span></div>
+  </div>
+</div>
+
+<div class="status">
+  <span class="s">◉ Oasis</span>
+  <span>ctx <span class="gd">72%</span></span>
+  <span>tokens <span class="wd">118k</span></span>
+  <span>cost <span class="gd">$0.41</span></span>
+  <span>pool <span class="bd">DEGRADED</span></span>
+</div>
+
+<h2>Diff</h2>
+<div class="diff">
+  <div class="ctx">  def check_pool(self):</div>
+  <div class="del">-     return "online"</div>
+  <div class="add">+     return "degraded" if self.errors &gt; 0 else "online"</div>
+</div>
+
+<h2>Completion menu</h2>
+<div class="menu">
+  <div class="item">/skin <span class="meta">switch theme</span></div>
+  <div class="item cur">/sessions <span class="meta">resume a session</span></div>
+  <div class="item">/status <span class="meta">runtime health</span></div>
+</div>
+
+<h2>Palette</h2>
+<div class="bar">
+  <span style="background:#0A1417"></span>
+  <span style="background:#22585C"></span>
+  <span style="background:#3FC2A8"></span>
+  <span style="background:#4FD8B8"></span>
+  <span style="background:#8FA9A2"></span>
+  <span style="background:#E3C58A"></span>
+  <span style="background:#5FD08A"></span>
+  <span style="background:#F0B44C"></span>
+  <span style="background:#FF6B5E"></span>
+</div>
+<div class="cap">surface · border · accent · tool · thinking · label · ok · warn · error</div>
+
+<table><tr><td><span class="chip" style="background:#0A1417"></span></td><td class="k">background</td><td class="hex">#0A1417</td><td class="note">Base surface</td></tr>
+<tr><td><span class="chip" style="background:#F2E9D8"></span></td><td class="k">banner_title</td><td class="hex">#F2E9D8</td><td class="note">Headings</td></tr>
+<tr><td><span class="chip" style="background:#DCE5E2"></span></td><td class="k">banner_text</td><td class="hex">#DCE5E2</td><td class="note">Body</td></tr>
+<tr><td><span class="chip" style="background:#7E948F"></span></td><td class="k">banner_dim</td><td class="hex">#7E948F</td><td class="note">Muted</td></tr>
+<tr><td><span class="chip" style="background:#3FC2A8"></span></td><td class="k">ui_accent</td><td class="hex">#3FC2A8</td><td class="note">Accent</td></tr>
+<tr><td><span class="chip" style="background:#4FD8B8"></span></td><td class="k">ui_tool</td><td class="hex">#4FD8B8</td><td class="note">Tool markers</td></tr>
+<tr><td><span class="chip" style="background:#8FA9A2"></span></td><td class="k">ui_thinking</td><td class="hex">#8FA9A2</td><td class="note">Thinking voice</td></tr>
+<tr><td><span class="chip" style="background:#E3C58A"></span></td><td class="k">ui_label</td><td class="hex">#E3C58A</td><td class="note">Labels</td></tr>
+<tr><td><span class="chip" style="background:#22585C"></span></td><td class="k">ui_border</td><td class="hex">#22585C</td><td class="note">Borders</td></tr>
+<tr><td><span class="chip" style="background:#5FD08A"></span></td><td class="k">ui_ok</td><td class="hex">#5FD08A</td><td class="note">Success</td></tr>
+<tr><td><span class="chip" style="background:#F0B44C"></span></td><td class="k">ui_warn</td><td class="hex">#F0B44C</td><td class="note">Warning</td></tr>
+<tr><td><span class="chip" style="background:#FF6B5E"></span></td><td class="k">ui_error</td><td class="hex">#FF6B5E</td><td class="note">Error</td></tr>
+<tr><td><span class="chip" style="background:#1B4448"></span></td><td class="k">selection_bg</td><td class="hex">#1B4448</td><td class="note">Selection</td></tr>
+<tr><td><span class="chip" style="background:#173A3C"></span></td><td class="k">completion_menu_current_bg</td><td class="hex">#173A3C</td><td class="note">Menu row</td></tr></table>
+
+</body></html>

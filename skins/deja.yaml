@@ -1,0 +1,103 @@
+name: deja
+description: Deja — a librarian with a butler's manners and a soldier's honesty
+# Blend: SARA (Toonami) holographic presence, TARS (dry, plain-spoken honesty),
+# JARVIS (butler-precise manners), Deja (Halo archivist / librarian ancilla),
+# Cortana (blue tactical construct).
+#
+# Palette logic: one cool holographic family. Cyan is active work, violet is the
+# voice and the labels, ice is text. Red stays reserved for failure and amber
+# stays reserved for warning. Nothing else in the interface is warm.
+
+colors:
+  # ---- base surface -------------------------------------------------------
+  background: "#06090F"              # deep construct dark, slight blue cast
+  status_bar_bg: "#04070C"
+  voice_status_bg: "#04070C"
+  selection_bg: "#14304B"            # blue-steel, not grey
+
+  # ---- completion menu ----------------------------------------------------
+  completion_menu_bg: "#081120"
+  completion_menu_current_bg: "#12324E"
+  completion_menu_meta_bg: "#060D18"
+  completion_menu_meta_current_bg: "#17406A"
+
+  # ---- text hierarchy -----------------------------------------------------
+  banner_title: "#DFF1FF"            # headings, cool white
+  ui_primary: "#DFF1FF"
+  banner_text: "#C3D5E6"             # body
+  ui_text: "#C3D5E6"
+  prompt: "#C3D5E6"
+  banner_dim: "#6C86A0"              # muted / connectors
+  status_bar_dim: "#5B7590"
+
+  # ---- borders and rules --------------------------------------------------
+  banner_border: "#17324A"
+  ui_border: "#17324A"
+  session_border: "#1B3A52"
+  input_rule: "#2A6C8F"
+  response_border: "#45C8E0"         # the reply edge carries the accent
+
+  # ---- accents ------------------------------------------------------------
+  ui_accent: "#45C8E0"               # cyan: headings, links, chevrons
+  banner_accent: "#45C8E0"
+  ui_tool: "#7DE2F5"                 # tool markers, brighter than accent
+  ui_thinking: "#9186C8"             # Deja's voice: violet, dimmed for quiet
+  ui_label: "#B3A3F2"                # violet labels
+  session_label: "#B3A3F2"
+  shell_dollar: "#45C8E0"
+
+  # ---- semantic status (green / amber / red only) -------------------------
+  ui_ok: "#4FD6A0"
+  ui_warn: "#F2B65A"
+  ui_error: "#FF6B7E"
+
+  status_bar_text: "#A9C2D6"
+  status_bar_strong: "#DFF1FF"
+  status_bar_good: "#4FD6A0"
+  status_bar_warn: "#F2B65A"
+  status_bar_bad: "#FF9A6B"
+  status_bar_critical: "#FF5C6B"
+
+  # ---- diffs --------------------------------------------------------------
+  diff_added: "#3FB27F"
+  diff_added_word: "#63D9A3"
+  diff_removed: "#C9546A"
+  diff_removed_word: "#F08094"
+
+  # ---- syntax -------------------------------------------------------------
+  syntax_string: "#7BD88F"
+  syntax_number: "#E0B36A"
+  syntax_keyword: "#7FD3F5"
+  syntax_comment: "#6C86A0"
+
+branding:
+  agent_name: "Deja"
+  prompt_symbol: "◈"
+  response_label: " ◈ Deja "
+  welcome: "Deja online. Ask, and I will answer straight."
+  goodbye: "Deja, standing by."
+  help_header: "(◈) Available Commands"
+
+spinner:
+  thinking_faces: ["◈", "◇", "⌬", "▣", "⏣"]
+  waiting_faces: ["◈", "◇", "⌬", "▣", "⏣"]
+  thinking_verbs:
+    - "consulting the archive"
+    - "running the numbers"
+    - "weighing the odds"
+    - "tracing the thread"
+    - "auditing the premise"
+    - "sorting signal from noise"
+    - "holding the line"
+    - "indexing what matters"
+    - "noting your tone"
+    - "checking my sources"
+    - "considering consequences"
+    - "composing a straight answer"
+  wings:
+    - ["⟪◈", "◈⟫"]
+    - ["⟪◇", "◇⟫"]
+    - ["⟪⌬", "⌬⟫"]
+    - ["⟪▣", "▣⟫"]
+
+tool_prefix: "┊"

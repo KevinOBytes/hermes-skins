@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>deja skin preview</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#06090F; color:#C3D5E6;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    padding:48px 40px 72px; }
+  h1 { color:#DFF1FF; font-size:30px; font-weight:600; margin:0 0 6px; }
+  h2 { color:#6C86A0; font-size:12px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; margin:42px 0 12px; }
+  .sub { color:#6C86A0; margin:0; }
+  .term { background:#06090F; border:1px solid #17324A;
+    border-radius:8px; padding:22px 24px; max-width:900px;
+    font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .banner { color:#DFF1FF; font-weight:700; }
+  .banner .accent { color:#45C8E0; }
+  .dim { color:#6C86A0; }
+  .welcome { color:#6C86A0; margin-bottom:18px; }
+  .rule { border-top:1px solid #2A6C8F; margin:16px 0; }
+  .user { color:#C3D5E6; }
+  .user .p { color:#C3D5E6; font-weight:700; }
+  .reply { border-left:2px solid #45C8E0; padding-left:14px; margin:12px 0; }
+  .rlabel { color:#B3A3F2; }
+  .tool { color:#6C86A0; }
+  .tool .dot { color:#7DE2F5; }
+  .tool .name { color:#C3D5E6; }
+  .think { color:#9186C8; }
+  .ok { color:#4FD6A0; }
+  .warn { color:#F2B65A; }
+  .err { color:#FF6B7E; }
+  .status { display:flex; gap:22px; background:#04070C;
+    border:1px solid #17324A; border-radius:6px; padding:7px 12px;
+    max-width:900px; margin-top:18px; color:#A9C2D6;
+    font:12px/1.4 ui-monospace,Menlo,monospace; }
+  .status .s { color:#DFF1FF; }
+  .status .gd { color:#4FD6A0; }
+  .status .wd { color:#F2B65A; }
+  .status .bd { color:#FF9A6B; }
+  .diff { font:13px/1.6 ui-monospace,Menlo,monospace; border:1px solid #17324A;
+    border-radius:8px; overflow:hidden; max-width:900px; }
+  .diff div { padding:1px 14px; }
+  .add { background:color-mix(in srgb, #3FB27F 16%, transparent);
+    color:#63D9A3; }
+  .del { background:color-mix(in srgb, #C9546A 16%, transparent);
+    color:#F08094; }
+  .ctx { color:#6C86A0; }
+  .menu { background:#081120; border:1px solid #17324A;
+    border-radius:8px; max-width:420px; padding:6px 0;
+    font:13px/1.9 ui-monospace,Menlo,monospace; }
+  .menu .item { padding:0 14px; color:#C3D5E6; }
+  .menu .cur { background:#12324E; }
+  .menu .meta { color:#6C86A0; font-size:11.5px; }
+  .menu .cur .meta { color:#45C8E0; }
+  table { border-collapse:collapse; max-width:900px; }
+  td { padding:6px 14px 6px 0; vertical-align:middle; }
+  .chip { display:inline-block; width:34px; height:18px; border-radius:3px;
+    border:1px solid #17324A; }
+  .k { font:12.5px ui-monospace,Menlo,monospace; color:#C3D5E6; }
+  .hex { font:12.5px ui-monospace,Menlo,monospace; color:#45C8E0; }
+  .note { color:#6C86A0; font-size:13px; }
+  .bar { display:flex; height:44px; border-radius:8px; overflow:hidden;
+    max-width:900px; border:1px solid #17324A; }
+  .bar span { flex:1; }
+  .cap { color:#6C86A0; font-size:12.5px; margin-top:8px; }
+</style></head><body>
+
+<h1>Deja</h1>
+<p class="sub">Deja — a librarian with a butler&#x27;s manners and a soldier&#x27;s honesty</p>
+
+<h2>Conversation</h2>
+<div class="term">
+  <div class="banner"><span class="accent">◈</span>
+    Deja <span class="dim">— session ready</span></div>
+  <div class="welcome">Deja online. Ask, and I will answer straight.</div>
+
+  <div class="user"><span class="p">◈</span> What is the read on
+    the storage pool warning?</div>
+
+  <div class="reply">
+    <div class="rlabel"> ◈ Deja </div>
+    <div>One member reported errors, so the pool is degraded but serving reads.
+      The replacement disk arrives Thursday.</div>
+  </div>
+
+  <div class="tool"><span class="pre">┊</span>
+    <span class="dot">●</span> <span class="name">terminal</span>
+    <span class="dim">smartctl -a /dev/sdc</span></div>
+  <div class="think">◈ consulting the archive...</div>
+
+  <div class="rule"></div>
+  <div class="user"><span class="p">◈</span> Confirm it is not
+    the cable.</div>
+  <div class="reply">
+    <div class="rlabel"> ◈ Deja </div>
+    <div>Confirmed. <span class="ok">Reallocated sectors are climbing</span>, so the
+      <span class="err">disk is failing</span>, not the link.
+      <span class="warn">Pool stays read-degraded until the swap.</span></div>
+  </div>
+</div>
+
+<div class="status">
+  <span class="s">◈ Deja</span>
+  <span>ctx <span class="gd">72%</span></span>
+  <span>tokens <span class="wd">118k</span></span>
+  <span>cost <span class="gd">$0.41</span></span>
+  <span>pool <span class="bd">DEGRADED</span></span>
+</div>
+
+<h2>Diff</h2>
+<div class="diff">
+  <div class="ctx">  def check_pool(self):</div>
+  <div class="del">-     return "online"</div>
+  <div class="add">+     return "degraded" if self.errors &gt; 0 else "online"</div>
+</div>
+
+<h2>Completion menu</h2>
+<div class="menu">
+  <div class="item">/skin <span class="meta">switch theme</span></div>
+  <div class="item cur">/sessions <span class="meta">resume a session</span></div>
+  <div class="item">/status <span class="meta">runtime health</span></div>
+</div>
+
+<h2>Palette</h2>
+<div class="bar">
+  <span style="background:#06090F"></span>
+  <span style="background:#17324A"></span>
+  <span style="background:#45C8E0"></span>
+  <span style="background:#7DE2F5"></span>
+  <span style="background:#9186C8"></span>
+  <span style="background:#B3A3F2"></span>
+  <span style="background:#4FD6A0"></span>
+  <span style="background:#F2B65A"></span>
+  <span style="background:#FF6B7E"></span>
+</div>
+<div class="cap">surface · border · accent · tool · thinking · label · ok · warn · error</div>
+
+<table><tr><td><span class="chip" style="background:#06090F"></span></td><td class="k">background</td><td class="hex">#06090F</td><td class="note">Base surface</td></tr>
+<tr><td><span class="chip" style="background:#DFF1FF"></span></td><td class="k">banner_title</td><td class="hex">#DFF1FF</td><td class="note">Headings</td></tr>
+<tr><td><span class="chip" style="background:#C3D5E6"></span></td><td class="k">banner_text</td><td class="hex">#C3D5E6</td><td class="note">Body</td></tr>
+<tr><td><span class="chip" style="background:#6C86A0"></span></td><td class="k">banner_dim</td><td class="hex">#6C86A0</td><td class="note">Muted</td></tr>
+<tr><td><span class="chip" style="background:#45C8E0"></span></td><td class="k">ui_accent</td><td class="hex">#45C8E0</td><td class="note">Accent</td></tr>
+<tr><td><span class="chip" style="background:#7DE2F5"></span></td><td class="k">ui_tool</td><td class="hex">#7DE2F5</td><td class="note">Tool markers</td></tr>
+<tr><td><span class="chip" style="background:#9186C8"></span></td><td class="k">ui_thinking</td><td class="hex">#9186C8</td><td class="note">Thinking voice</td></tr>
+<tr><td><span class="chip" style="background:#B3A3F2"></span></td><td class="k">ui_label</td><td class="hex">#B3A3F2</td><td class="note">Labels</td></tr>
+<tr><td><span class="chip" style="background:#17324A"></span></td><td class="k">ui_border</td><td class="hex">#17324A</td><td class="note">Borders</td></tr>
+<tr><td><span class="chip" style="background:#4FD6A0"></span></td><td class="k">ui_ok</td><td class="hex">#4FD6A0</td><td class="note">Success</td></tr>
+<tr><td><span class="chip" style="background:#F2B65A"></span></td><td class="k">ui_warn</td><td class="hex">#F2B65A</td><td class="note">Warning</td></tr>
+<tr><td><span class="chip" style="background:#FF6B7E"></span></td><td class="k">ui_error</td><td class="hex">#FF6B7E</td><td class="note">Error</td></tr>
+<tr><td><span class="chip" style="background:#14304B"></span></td><td class="k">selection_bg</td><td class="hex">#14304B</td><td class="note">Selection</td></tr>
+<tr><td><span class="chip" style="background:#12324E"></span></td><td class="k">completion_menu_current_bg</td><td class="hex">#12324E</td><td class="note">Menu row</td></tr></table>
+
+</body></html>

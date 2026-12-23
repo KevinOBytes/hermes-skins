@@ -1,0 +1,94 @@
+name: watchtower
+description: Watchtower — near-black neutral ground, brass accent, cool text. Quiet console, alarms stand out.
+# Palette logic: nearly neutral structure so brass reads as the one active
+# element, and semantic colours stay louder than everything else. Built for
+# security work where a red line has to be unmistakable.
+
+colors:
+  # ---- base surface -------------------------------------------------------
+  background: "#0E1116"
+  status_bar_bg: "#0A0D11"
+  voice_status_bg: "#0A0D11"
+  selection_bg: "#25313D"
+
+  # ---- completion menu ----------------------------------------------------
+  completion_menu_bg: "#12161C"
+  completion_menu_current_bg: "#242D38"
+  completion_menu_meta_bg: "#151A21"
+  completion_menu_meta_current_bg: "#2B3644"
+
+  # ---- text hierarchy -----------------------------------------------------
+  banner_title: "#EDE6DA"
+  ui_primary: "#EDE6DA"
+  banner_text: "#D8DEE7"
+  ui_text: "#D8DEE7"
+  prompt: "#D8DEE7"
+  banner_dim: "#7C8896"
+  status_bar_dim: "#6E7A88"
+
+  # ---- borders and rules --------------------------------------------------
+  banner_border: "#3A4757"
+  ui_border: "#3A4757"
+  session_border: "#3E4B5C"
+  input_rule: "#8A6A2F"
+  response_border: "#D9A44A"
+
+  # ---- accents ------------------------------------------------------------
+  ui_accent: "#D9A44A"
+  banner_accent: "#D9A44A"
+  ui_tool: "#EFBB5C"
+  ui_thinking: "#94A0AE"
+  ui_label: "#8FB8D8"
+  session_label: "#8FB8D8"
+  shell_dollar: "#7FC4E8"
+
+  # ---- semantic status ----------------------------------------------------
+  ui_ok: "#54C98A"
+  ui_warn: "#E8A33D"
+  ui_error: "#F26B5E"
+
+  status_bar_text: "#C2CAD4"
+  status_bar_strong: "#EDE6DA"
+  status_bar_good: "#54C98A"
+  status_bar_warn: "#E8A33D"
+  status_bar_bad: "#F0803C"
+  status_bar_critical: "#EF5348"
+
+  # ---- diffs --------------------------------------------------------------
+  diff_added: "#54C98A"
+  diff_added_word: "#83E0AC"
+  diff_removed: "#C25A50"
+  diff_removed_word: "#F08070"
+
+  # ---- syntax -------------------------------------------------------------
+  syntax_string: "#8FD0A0"
+  syntax_number: "#D9A44A"
+  syntax_keyword: "#8FB8D8"
+  syntax_comment: "#7C8896"
+
+branding:
+  agent_name: "Watchtower"
+  prompt_symbol: "▲"
+  response_label: " ▲ Watchtower "
+  welcome: "Watchtower online. Alarms are loud on purpose."
+  goodbye: "Watchtower, going dark."
+  help_header: "(▲) Available Commands"
+
+spinner:
+  thinking_faces: ["▲", "△", "◬", "⌖"]
+  waiting_faces: ["▲", "△", "◬", "⌖"]
+  thinking_verbs:
+    - "watching the wire"
+    - "sweeping the logs"
+    - "checking the perimeter"
+    - "correlating events"
+    - "holding the watch"
+    - "reading the noise floor"
+    - "counting the anomalies"
+    - "verifying the alarm"
+  wings:
+    - ["⟪▲", "▲⟫"]
+    - ["⟪△", "△⟫"]
+    - ["⟪◬", "◬⟫"]
+
+tool_prefix: "┊"

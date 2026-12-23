@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>watchtower skin preview</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0E1116; color:#D8DEE7;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    padding:48px 40px 72px; }
+  h1 { color:#EDE6DA; font-size:30px; font-weight:600; margin:0 0 6px; }
+  h2 { color:#7C8896; font-size:12px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; margin:42px 0 12px; }
+  .sub { color:#7C8896; margin:0; }
+  .term { background:#0E1116; border:1px solid #3A4757;
+    border-radius:8px; padding:22px 24px; max-width:900px;
+    font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .banner { color:#EDE6DA; font-weight:700; }
+  .banner .accent { color:#D9A44A; }
+  .dim { color:#7C8896; }
+  .welcome { color:#7C8896; margin-bottom:18px; }
+  .rule { border-top:1px solid #8A6A2F; margin:16px 0; }
+  .user { color:#D8DEE7; }
+  .user .p { color:#D8DEE7; font-weight:700; }
+  .reply { border-left:2px solid #D9A44A; padding-left:14px; margin:12px 0; }
+  .rlabel { color:#8FB8D8; }
+  .tool { color:#7C8896; }
+  .tool .dot { color:#EFBB5C; }
+  .tool .name { color:#D8DEE7; }
+  .think { color:#94A0AE; }
+  .ok { color:#54C98A; }
+  .warn { color:#E8A33D; }
+  .err { color:#F26B5E; }
+  .status { display:flex; gap:22px; background:#0A0D11;
+    border:1px solid #3A4757; border-radius:6px; padding:7px 12px;
+    max-width:900px; margin-top:18px; color:#C2CAD4;
+    font:12px/1.4 ui-monospace,Menlo,monospace; }
+  .status .s { color:#EDE6DA; }
+  .status .gd { color:#54C98A; }
+  .status .wd { color:#E8A33D; }
+  .status .bd { color:#F0803C; }
+  .diff { font:13px/1.6 ui-monospace,Menlo,monospace; border:1px solid #3A4757;
+    border-radius:8px; overflow:hidden; max-width:900px; }
+  .diff div { padding:1px 14px; }
+  .add { background:color-mix(in srgb, #54C98A 16%, transparent);
+    color:#83E0AC; }
+  .del { background:color-mix(in srgb, #C25A50 16%, transparent);
+    color:#F08070; }
+  .ctx { color:#7C8896; }
+  .menu { background:#12161C; border:1px solid #3A4757;
+    border-radius:8px; max-width:420px; padding:6px 0;
+    font:13px/1.9 ui-monospace,Menlo,monospace; }
+  .menu .item { padding:0 14px; color:#D8DEE7; }
+  .menu .cur { background:#242D38; }
+  .menu .meta { color:#7C8896; font-size:11.5px; }
+  .menu .cur .meta { color:#D9A44A; }
+  table { border-collapse:collapse; max-width:900px; }
+  td { padding:6px 14px 6px 0; vertical-align:middle; }
+  .chip { display:inline-block; width:34px; height:18px; border-radius:3px;
+    border:1px solid #3A4757; }
+  .k { font:12.5px ui-monospace,Menlo,monospace; color:#D8DEE7; }
+  .hex { font:12.5px ui-monospace,Menlo,monospace; color:#D9A44A; }
+  .note { color:#7C8896; font-size:13px; }
+  .bar { display:flex; height:44px; border-radius:8px; overflow:hidden;
+    max-width:900px; border:1px solid #3A4757; }
+  .bar span { flex:1; }
+  .cap { color:#7C8896; font-size:12.5px; margin-top:8px; }
+</style></head><body>
+
+<h1>Watchtower</h1>
+<p class="sub">Watchtower — near-black neutral ground, brass accent, cool text. Quiet console, alarms stand out.</p>
+
+<h2>Conversation</h2>
+<div class="term">
+  <div class="banner"><span class="accent">▲</span>
+    Watchtower <span class="dim">— session ready</span></div>
+  <div class="welcome">Watchtower online. Alarms are loud on purpose.</div>
+
+  <div class="user"><span class="p">▲</span> What is the read on
+    the storage pool warning?</div>
+
+  <div class="reply">
+    <div class="rlabel"> ▲ Watchtower </div>
+    <div>One member reported errors, so the pool is degraded but serving reads.
+      The replacement disk arrives Thursday.</div>
+  </div>
+
+  <div class="tool"><span class="pre">┊</span>
+    <span class="dot">●</span> <span class="name">terminal</span>
+    <span class="dim">smartctl -a /dev/sdc</span></div>
+  <div class="think">▲ watching the wire...</div>
+
+  <div class="rule"></div>
+  <div class="user"><span class="p">▲</span> Confirm it is not
+    the cable.</div>
+  <div class="reply">
+    <div class="rlabel"> ▲ Watchtower </div>
+    <div>Confirmed. <span class="ok">Reallocated sectors are climbing</span>, so the
+      <span class="err">disk is failing</span>, not the link.
+      <span class="warn">Pool stays read-degraded until the swap.</span></div>
+  </div>
+</div>
+
+<div class="status">
+  <span class="s">▲ Watchtower</span>
+  <span>ctx <span class="gd">72%</span></span>
+  <span>tokens <span class="wd">118k</span></span>
+  <span>cost <span class="gd">$0.41</span></span>
+  <span>pool <span class="bd">DEGRADED</span></span>
+</div>
+
+<h2>Diff</h2>
+<div class="diff">
+  <div class="ctx">  def check_pool(self):</div>
+  <div class="del">-     return "online"</div>
+  <div class="add">+     return "degraded" if self.errors &gt; 0 else "online"</div>
+</div>
+
+<h2>Completion menu</h2>
+<div class="menu">
+  <div class="item">/skin <span class="meta">switch theme</span></div>
+  <div class="item cur">/sessions <span class="meta">resume a session</span></div>
+  <div class="item">/status <span class="meta">runtime health</span></div>
+</div>
+
+<h2>Palette</h2>
+<div class="bar">
+  <span style="background:#0E1116"></span>
+  <span style="background:#3A4757"></span>
+  <span style="background:#D9A44A"></span>
+  <span style="background:#EFBB5C"></span>
+  <span style="background:#94A0AE"></span>
+  <span style="background:#8FB8D8"></span>
+  <span style="background:#54C98A"></span>
+  <span style="background:#E8A33D"></span>
+  <span style="background:#F26B5E"></span>
+</div>
+<div class="cap">surface · border · accent · tool · thinking · label · ok · warn · error</div>
+
+<table><tr><td><span class="chip" style="background:#0E1116"></span></td><td class="k">background</td><td class="hex">#0E1116</td><td class="note">Base surface</td></tr>
+<tr><td><span class="chip" style="background:#EDE6DA"></span></td><td class="k">banner_title</td><td class="hex">#EDE6DA</td><td class="note">Headings</td></tr>
+<tr><td><span class="chip" style="background:#D8DEE7"></span></td><td class="k">banner_text</td><td class="hex">#D8DEE7</td><td class="note">Body</td></tr>
+<tr><td><span class="chip" style="background:#7C8896"></span></td><td class="k">banner_dim</td><td class="hex">#7C8896</td><td class="note">Muted</td></tr>
+<tr><td><span class="chip" style="background:#D9A44A"></span></td><td class="k">ui_accent</td><td class="hex">#D9A44A</td><td class="note">Accent</td></tr>
+<tr><td><span class="chip" style="background:#EFBB5C"></span></td><td class="k">ui_tool</td><td class="hex">#EFBB5C</td><td class="note">Tool markers</td></tr>
+<tr><td><span class="chip" style="background:#94A0AE"></span></td><td class="k">ui_thinking</td><td class="hex">#94A0AE</td><td class="note">Thinking voice</td></tr>
+<tr><td><span class="chip" style="background:#8FB8D8"></span></td><td class="k">ui_label</td><td class="hex">#8FB8D8</td><td class="note">Labels</td></tr>
+<tr><td><span class="chip" style="background:#3A4757"></span></td><td class="k">ui_border</td><td class="hex">#3A4757</td><td class="note">Borders</td></tr>
+<tr><td><span class="chip" style="background:#54C98A"></span></td><td class="k">ui_ok</td><td class="hex">#54C98A</td><td class="note">Success</td></tr>
+<tr><td><span class="chip" style="background:#E8A33D"></span></td><td class="k">ui_warn</td><td class="hex">#E8A33D</td><td class="note">Warning</td></tr>
+<tr><td><span class="chip" style="background:#F26B5E"></span></td><td class="k">ui_error</td><td class="hex">#F26B5E</td><td class="note">Error</td></tr>
+<tr><td><span class="chip" style="background:#25313D"></span></td><td class="k">selection_bg</td><td class="hex">#25313D</td><td class="note">Selection</td></tr>
+<tr><td><span class="chip" style="background:#242D38"></span></td><td class="k">completion_menu_current_bg</td><td class="hex">#242D38</td><td class="note">Menu row</td></tr></table>
+
+</body></html>
